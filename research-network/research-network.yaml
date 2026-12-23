@@ -1,0 +1,120 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Research Network
+description: Network access for academic literature and free scholarly APIs
+version: "1.1.0"
+
+# Adds network permissions only; does not install software or mount files.
+# Balanced's built-in development hosts are intentionally not listed.
+# Multi-level wildcards allow subdomains at any depth.
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          # Scholarly search and free APIs
+          - arxiv.org
+          - "**.arxiv.org"
+
+          - scholar.google.com
+          - "**.scholar.google.com"
+
+          - openalex.org
+          - "**.openalex.org"
+
+          - semanticscholar.org
+          - "**.semanticscholar.org"
+
+          - crossref.org
+          - "**.crossref.org"
+
+          - ncbi.nlm.nih.gov
+          - "**.ncbi.nlm.nih.gov"
+
+          - ebi.ac.uk
+          - "**.ebi.ac.uk"
+
+          # Academic publishers and professional societies
+          - ieee.org
+          - "**.ieee.org"
+
+          - acm.org
+          - "**.acm.org"
+
+          - springer.com
+          - "**.springer.com"
+
+          - nature.com
+          - "**.nature.com"
+
+          - sciencedirect.com
+          - "**.sciencedirect.com"
+
+          - wiley.com
+          - "**.wiley.com"
+
+          - oup.com
+          - "**.oup.com"
+
+          - plos.org
+          - "**.plos.org"
+
+          - frontiersin.org
+          - "**.frontiersin.org"
+
+          - elifesciences.org
+          - "**.elifesciences.org"
+
+          - siam.org
+          - "**.siam.org"
+
+          - aps.org
+          - "**.aps.org"
+
+          - iop.org
+          - "**.iop.org"
+
+          - projecteuclid.org
+          - "**.projecteuclid.org"
+
+          - princeton.edu
+          - "**.princeton.edu"
+
+          - iclr.cc
+          - "**.iclr.cc"
+
+          - openreview.net
+          - "**.openreview.net"
+
+          - aaai.org
+          - "**.aaai.org"
+
+          - mlr.press
+          - "**.mlr.press"
+
+          - pnas.org
+          - "**.pnas.org"
+
+          - aps.org
+          - "**.aps.org"
+
+          # Other
+          - neurology-jp.org
+          - "**.neurology-jp.org"
+
+          - noaa.gov
+          - "**.noaa.gov"
+
+          - jma.go.jp
+          - "**.jma.go.jp"
+
+          - nih.gov
+          - "**.nih.gov"
+
+          - astral.sh
+          - "**.astral.sh"
+
+          # Uncomment if your Balanced policy does not already allow them.
+          - huggingface.co
+          - "**.huggingface.co"

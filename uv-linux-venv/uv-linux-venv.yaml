@@ -1,0 +1,10 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: uv Linux venv
+description: Use .venv-linux inside Linux sandboxes to avoid colliding with macOS .venv
+args:
+  uv_project_environment:
+    default: ".venv-linux"
+    env: UV_PROJECT_ENVIRONMENT
+    description: Virtual environment path used by uv inside the Linux sandbox
